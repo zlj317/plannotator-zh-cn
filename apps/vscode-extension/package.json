@@ -1,0 +1,577 @@
+{
+  "name": "plannotator-webview",
+  "displayName": "Plannotator",
+  "description": "Opens Plannotator plan reviews inside VS Code tabs, and writes and reads Guided Reviews of your changes and pull requests",
+  "version": "0.17.0",
+  "publisher": "backnotprop",
+  "license": "MIT",
+  "homepage": "https://plannotator.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/backnotprop/plannotator.git",
+    "directory": "apps/vscode-extension"
+  },
+  "bugs": {
+    "url": "https://github.com/backnotprop/plannotator/issues"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "categories": [
+    "AI"
+  ],
+  "keywords": [
+    "plannotator",
+    "plan review",
+    "guided review",
+    "code review",
+    "claude",
+    "ai",
+    "webview"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "plannotator-webview.openUrl",
+        "title": "%command.openUrl.title%"
+      },
+      {
+        "command": "plannotator-webview.addEditorAnnotation",
+        "title": "%command.addEditorAnnotation.title%"
+      },
+      {
+        "command": "plannotator-webview.submitComment",
+        "title": "%command.submitComment.title%",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plannotator-webview.deleteEditorAnnotation",
+        "title": "%command.deleteEditorAnnotation.title%",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "plannotator.guides.newReview",
+        "title": "%command.newReview.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "plannotator.guides.openHome",
+        "title": "%command.openHome.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(home)"
+      },
+      {
+        "command": "plannotator.guides.openPullRequest",
+        "title": "%command.openPullRequest.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(git-pull-request)"
+      },
+      {
+        "command": "plannotator.guides.openFolder",
+        "title": "%command.openFolder.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "plannotator.guides.refresh",
+        "title": "%command.refresh.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "plannotator.guides.guideLocal",
+        "title": "%command.guideLocal.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "plannotator.guides.guidePullRequest",
+        "title": "%command.guidePullRequest.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "plannotator.guides.openGuide",
+        "title": "%command.openGuide.title%",
+        "category": "%category.guidedReviews%"
+      },
+      {
+        "command": "plannotator.guides.closeGuide",
+        "title": "%command.closeGuide.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(close)"
+      },
+      {
+        "command": "plannotator.guides.resumeDraft",
+        "title": "%command.resumeDraft.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(debug-continue)"
+      },
+      {
+        "command": "plannotator.guides.saveDraftAsIs",
+        "title": "%command.saveDraftAsIs.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(save)"
+      },
+      {
+        "command": "plannotator.guides.deleteDraft",
+        "title": "%command.deleteDraft.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "plannotator.guides.deleteGuide",
+        "title": "%command.deleteGuide.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "plannotator.guides.exportGuide",
+        "title": "%command.exportGuide.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "plannotator.guides.showGeneration",
+        "title": "%command.showGeneration.title%",
+        "category": "%category.guidedReviews%"
+      },
+      {
+        "command": "plannotator.guides.cancelGeneration",
+        "title": "%command.cancelGeneration.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "plannotator.guides.openChapter",
+        "title": "%command.openChapter.title%",
+        "category": "%category.guidedReviews%"
+      },
+      {
+        "command": "plannotator.guides.nextChapter",
+        "title": "%command.nextChapter.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "plannotator.guides.markChapterReviewed",
+        "title": "%command.markChapterReviewed.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plannotator.guides.openFile",
+        "title": "%command.openFile.title%",
+        "category": "%category.guidedReviews%"
+      },
+      {
+        "command": "plannotator.guides.nextFile",
+        "title": "%command.nextFile.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "plannotator.guides.toggleFileReviewed",
+        "title": "%command.toggleFileReviewed.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plannotator.guides.askAboutSelection",
+        "title": "%command.askAboutSelection.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "plannotator.guides.openAnswer",
+        "title": "%command.openAnswer.title%",
+        "category": "%category.guidedReviews%"
+      },
+      {
+        "command": "plannotator.guides.changeDefaults",
+        "title": "%command.changeDefaults.title%",
+        "category": "%category.guidedReviews%"
+      },
+      {
+        "command": "plannotator.guides.updateAdapters",
+        "title": "%command.updateAdapters.title%",
+        "category": "%category.guidedReviews%"
+      },
+      {
+        "command": "plannotator.guides.openPullRequestOnGitHub",
+        "title": "%command.openPullRequestOnGitHub.title%",
+        "category": "%category.guidedReviews%",
+        "icon": "$(link-external)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "plannotator-webview.addEditorAnnotation",
+        "key": "ctrl+shift+.",
+        "mac": "cmd+shift+.",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "plannotator-webview.addEditorAnnotation",
+          "when": "editorHasSelection",
+          "group": "plannotator"
+        },
+        {
+          "command": "plannotator.guides.askAboutSelection",
+          "when": "plannotator.guides.editorInGuide && editorHasSelection",
+          "group": "plannotator@1"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "plannotator-webview.deleteEditorAnnotation",
+          "group": "inline",
+          "when": "commentController == plannotator && commentThread == plannotator-thread"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "plannotator-webview.submitComment",
+          "group": "inline",
+          "when": "commentController == plannotator"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "plannotator.guides.newReview",
+          "when": "view == plannotator.guides.tree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "plannotator.guides.refresh",
+          "when": "view == plannotator.guides.tree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "plannotator.guides.closeGuide",
+          "when": "view == plannotator.guides.tree && plannotator.guides.readerOpen",
+          "group": "navigation@3"
+        },
+        {
+          "command": "plannotator.guides.openHome",
+          "when": "view == plannotator.guides.tree",
+          "group": "navigation@0"
+        },
+        {
+          "command": "plannotator.guides.changeDefaults",
+          "when": "view == plannotator.guides.tree",
+          "group": "overflow@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "plannotator.guides.guideLocal",
+          "when": "view == plannotator.guides.tree && viewItem == pn.local",
+          "group": "inline"
+        },
+        {
+          "command": "plannotator.guides.guidePullRequest",
+          "when": "view == plannotator.guides.tree && viewItem =~ /^pn\\.(pr|waiting)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "plannotator.guides.openPullRequestOnGitHub",
+          "when": "view == plannotator.guides.tree && viewItem =~ /^pn\\.(pr|waiting)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "plannotator.guides.resumeDraft",
+          "when": "view == plannotator.guides.tree && viewItem == pn.draft",
+          "group": "inline@1"
+        },
+        {
+          "command": "plannotator.guides.saveDraftAsIs",
+          "when": "view == plannotator.guides.tree && viewItem == pn.draft",
+          "group": "inline@2"
+        },
+        {
+          "command": "plannotator.guides.deleteDraft",
+          "when": "view == plannotator.guides.tree && viewItem == pn.draft",
+          "group": "z@1"
+        },
+        {
+          "command": "plannotator.guides.exportGuide",
+          "when": "view == plannotator.guides.tree && viewItem == pn.guide",
+          "group": "a@1"
+        },
+        {
+          "command": "plannotator.guides.deleteGuide",
+          "when": "view == plannotator.guides.tree && viewItem == pn.guide",
+          "group": "z@1"
+        },
+        {
+          "command": "plannotator.guides.cancelGeneration",
+          "when": "view == plannotator.guides.tree && viewItem == pn.building",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "plannotator.guides.openGuide",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.openPullRequest",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.openFolder",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.showGeneration",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.openChapter",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.openFile",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.resumeDraft",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.saveDraftAsIs",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.deleteDraft",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.deleteGuide",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.openPullRequestOnGitHub",
+          "when": "false"
+        },
+        {
+          "command": "plannotator.guides.cancelGeneration",
+          "when": "plannotator.guides.generating"
+        },
+        {
+          "command": "plannotator.guides.exportGuide",
+          "when": "plannotator.guides.readerOpen"
+        },
+        {
+          "command": "plannotator.guides.nextFile",
+          "when": "plannotator.guides.readerOpen"
+        },
+        {
+          "command": "plannotator.guides.nextChapter",
+          "when": "plannotator.guides.readerOpen"
+        },
+        {
+          "command": "plannotator.guides.markChapterReviewed",
+          "when": "plannotator.guides.readerOpen"
+        },
+        {
+          "command": "plannotator.guides.toggleFileReviewed",
+          "when": "plannotator.guides.readerOpen"
+        },
+        {
+          "command": "plannotator.guides.closeGuide",
+          "when": "plannotator.guides.readerOpen"
+        },
+        {
+          "command": "plannotator.guides.askAboutSelection",
+          "when": "plannotator.guides.editorInGuide"
+        },
+        {
+          "command": "plannotator.guides.openAnswer",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Plannotator",
+      "properties": {
+        "plannotatorWebview.injectBrowser": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.plannotatorWebview.injectBrowser.description%"
+        },
+        "plannotator.guides.claudeCode.command": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.plannotator.guides.claudeCode.command.markdownDescription%"
+        },
+        "plannotator.guides.claudeCode.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "%config.plannotator.guides.claudeCode.args.description%"
+        },
+        "plannotator.guides.agentCommands": {
+          "type": "object",
+          "default": {},
+          "scope": "machine",
+          "markdownDescription": "%config.plannotator.guides.agentCommands.markdownDescription%",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "command"
+            ]
+          }
+        },
+        "plannotator.guides.customAgent.command": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.plannotator.guides.customAgent.command.markdownDescription%"
+        },
+        "plannotator.guides.installAdapters": {
+          "type": "boolean",
+          "default": true,
+          "scope": "machine",
+          "markdownDescription": "%config.plannotator.guides.installAdapters.markdownDescription%"
+        },
+        "plannotator.guides.useInstalledCli": {
+          "type": "boolean",
+          "default": true,
+          "scope": "machine",
+          "markdownDescription": "%config.plannotator.guides.useInstalledCli.markdownDescription%"
+        },
+        "plannotator.guides.autoApprove": {
+          "type": "string",
+          "enum": [
+            "off",
+            "allow-all"
+          ],
+          "enumDescriptions": [
+            "%config.plannotator.guides.autoApprove.enum.0%",
+            "%config.plannotator.guides.autoApprove.enum.1%"
+          ],
+          "default": "off",
+          "scope": "machine",
+          "markdownDescription": "%config.plannotator.guides.autoApprove.markdownDescription%"
+        },
+        "plannotator.guides.customAgent.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "%config.plannotator.guides.customAgent.args.description%"
+        },
+        "plannotator.guides.customAgent.label": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "%config.plannotator.guides.customAgent.label.description%"
+        },
+        "plannotator.guides.ghPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.plannotator.guides.ghPath.markdownDescription%"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "plannotator-guides",
+          "title": "%container.guidedReviews.title%",
+          "icon": "images/guides.svg"
+        }
+      ]
+    },
+    "views": {
+      "plannotator-guides": [
+        {
+          "id": "plannotator.guides.tree",
+          "name": "%view.guides.name%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "plannotator.guides.tree",
+        "contents": "%viewsWelcome.guides%"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "bun run ./scripts/build.ts",
+    "watch": "bun run ./scripts/watch.ts",
+    "test": "bun test",
+    "lint": "tsc --noEmit && tsc --noEmit -p tsconfig.guides.json && tsc --noEmit -p tsconfig.webview.json",
+    "typecheck:reader": "tsc --noEmit -p tsconfig.reader.json",
+    "vsce-package": "vsce package --no-dependencies",
+    "package": "bun run --cwd ../.. build:viewer-pin && bun run build && bun run vsce-package",
+    "clean": "rm -rf ./dist"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "1.9.0",
+    "@plannotator/acp-client": "workspace:*",
+    "@vscode/codicons": "0.0.45",
+    "dompurify": "3.5.0",
+    "marked": "17.0.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@pierre/diffs": "1.7.2",
+    "@plannotator/core": "workspace:*",
+    "@plannotator/guide-viewer": "workspace:*",
+    "@plannotator/review-editor": "workspace:*",
+    "@plannotator/shared": "workspace:*",
+    "@plannotator/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/bun": "latest",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "1.85.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.0.0",
+    "vite": "^6.2.0"
+  }
+}
